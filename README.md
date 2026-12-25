@@ -1,39 +1,21 @@
-# Currency Convertor App (Para Birim Çeviricisi)
+# Currency Converter
 
-![Screenshot](https://github.com/halilozel1903/CurrencyConvertor/blob/master/currency-converter.png)
+[![CI](https://github.com/halilozel1903/CurrencyConvertor/actions/workflows/ci.yml/badge.svg)](https://github.com/halilozel1903/CurrencyConvertor/actions/workflows/ci.yml)
 
-## Uygulama Hakkında
-- Currency Convertor (Para Birimi Çevirici)  bir iOS uygulamasıdır.
-- Projede API, JSON gibi yapılar kullanılmıştır.
-- Uygulama Euro para biriminin diğer para birimlerlerinde ne kadar değer sahibi olduğunu göstermektedir.
-- Proje Swift-4.2 dili ile yazılmıştır.
+![Dollars and euros change hands](currency-converter.png)
 
-<br>
+Converts an amount from one currency to about 30 others with the latest reference rates. Written in SwiftUI.
 
+<!-- shots -->
 
-## Kullanılan API
+## How it works
 
-https://fixer.io/ bu adresteki verileri çekerek uygulama oluşturulmuştur.<br>
-Çeşitli seçenekler bulunmaktadır.Sizlerde istediğiniz yapıyı kullanabilirsiniz.<br>
-Bizler örnek amaçlı kullandığımız için Free olanı seçerek onu kullandık. <br>
-Bu API'nin sağladığı olanak EURO para biriminin diğer para birimlerindeki karşılakları nelerdir onların bilgilerini verir.
+- [`RateService.swift`](CurrencyConverter/RateService.swift) reads the rates from [Frankfurter](https://frankfurter.dev), a free API with the reference rates of the European Central Bank. It needs no key.
+- [`Converter.swift`](CurrencyConverter/Converter.swift) keeps the amount, the currency and the state: loading, loaded or failed.
+- [`ConverterView.swift`](CurrencyConverter/ConverterView.swift) is the screen. Choosing another currency loads its rates, and typing an amount changes the list at once.
 
-<br>
+The bank publishes new rates on working days, around 16:00 in Central Europe. They are for information, not for trading.
 
+## Build
 
-## Ekran Tasarımı
-<p>
-  <img src="https://github.com/halilozel1903/CurrencyConvertor/blob/master/pic.png" width="300" >
-</p>
-
-Uygulamada label ve button yapıları kullanılmıştır. Kullanıcı button'a tıklayınca API'nin sağladığı değerleri tasarımda
-bulunan ilgili alanlara anlık olarak yazacaktır. Örnek olması açısından basit bir tasarım yapılmıştır.
-
-<br>
-
-## Uygulamanın Demosu
-<p>
-  <img src="https://github.com/halilozel1903/CurrencyConvertor/blob/master/pic2.png" width="550" >
-</p>
-
-Kullanıcı butona tıklayınca anlık olarak EURO para biriminin ekranda bulunan diğer para birimlerindeki karşılıkları gösterilmektedir. Dökümanı okuyarak destek verilen diğer para birimlerinide sizler ekleyebilirsiniz.
+Open `CurrencyConverter.xcodeproj` in Xcode 27 and run the app on iOS 17 or later. There are no dependencies.
