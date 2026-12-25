@@ -7,7 +7,7 @@ final class ConverterTests: AppTestCase {
         sleep(1)
         try screenshot("euro")
 
-        app.buttons["currency"].tap()
+        app.buttons.matching(NSPredicate(format: "identifier == 'currency' OR label CONTAINS 'EUR'")).firstMatch.tap()
         let dollar = app.buttons["USD"]
         waitFor(dollar)
         dollar.tap()
