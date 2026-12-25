@@ -6,7 +6,9 @@
 
 Converts an amount from one currency to about 30 others with the latest reference rates. Written in SwiftUI.
 
-<!-- shots -->
+| Euro | US dollar |
+| :---: | :---: |
+| <img src="docs/screenshots/euro.png" width="220" alt="Euro"> | <img src="docs/screenshots/dollar.png" width="220" alt="US dollar"> |
 
 ## How it works
 
